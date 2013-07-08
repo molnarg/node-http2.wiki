@@ -35,6 +35,6 @@ Frames that should trigger RST_STREAM response, by stream state:
 * idle: anything other than HEADER and PUSH_PROMISE ([not well defined](https://github.com/http2/http2-spec/issues/165))
 * reserved (local): anything other than HEADER and RST_STREAM ([not well defined](https://github.com/http2/http2-spec/issues/165))
 * reserved (remote): anything other than HEADER and RST_STREAM
-* open: anything other than DATA and RST_STREAM ([not well defined](https://github.com/http2/http2-spec/issues/165))
+* open: anything other than DATA, WINDOW_UPDATE and RST_STREAM ([not well defined](https://github.com/http2/http2-spec/issues/165))
 * half closed (local): anything
 * half closed (remote): same as open
