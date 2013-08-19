@@ -1,3 +1,5 @@
+Version: **0.2.0**
+
 The main governing power behind the http2 API design is that it should look very similar to the
 existing node.js [HTTPS API][1] (which is, in turn, almost identical to the [HTTP API][2]). The
 additional features of HTTP/2 are exposed as extensions to this API. Furthermore, node-http2
