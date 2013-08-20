@@ -10,7 +10,7 @@ Additional and modified API elements:
 
 - **Class: http2.Server**
    - **Event: 'connection' (socket, [endpoint])**: there's a second argument if the negotiation of
-     HTTP/2 was successful: the reference to the [Endpoint](endpoint.html) object tied to the
+     HTTP/2 was successful: the reference to the [Endpoint](http://molnarg.github.io/node-http2/doc/endpoint.html) object tied to the
      socket.
 
 - **Class: http2.ServerResponse**
@@ -25,7 +25,7 @@ Additional and modified API elements:
 - **Class: http2.ClientRequest**
    - **Event: 'socket' (socket)**: it's not emitted in case of an HTTP/2 incoming message.
    - **Event: 'stream' (stream)**: in case of an HTTP/2 incoming message, a reference to the
-     associated [HTTP/2 Stream](stream.html) object is emitted.
+     associated [HTTP/2 Stream](http://molnarg.github.io/node-http2/doc/stream.html) object is emitted.
    - **request.setTimeout(timeout, [callback])**: will be ignored for HTTP/2 requests
    - **request.setNoDelay([noDelay])**: will be ignored for HTTP/2 requests
    - **request.setSocketKeepAlive([enable], [initialDelay])**: will be ignored for HTTP/2 requests
@@ -35,7 +35,7 @@ Additional and modified API elements:
      **IncomingResponse**
    - **message.socket**: it's not present in case of an HTTP/2 incoming message.
    - **message.stream**: in case of an HTTP/2 incoming message, it's a reference to the associated
-     [HTTP/2 Stream](stream.html) object.
+     [HTTP/2 Stream](http://molnarg.github.io/node-http2/doc/stream.html) object.
    - **message.setTimeout(timeout, [callback])**: will be ignored for HTTP/2 requests
 
 - **Class: http2.IncomingRequest (IncomingMessage)**
