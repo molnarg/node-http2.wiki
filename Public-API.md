@@ -6,7 +6,8 @@ additional features of HTTP/2 are exposed as extensions to this API. Furthermore
 should fall back to using HTTP/1.1 if needed. Compatibility with undocumented or deprecated
 elements of the node.js HTTP/HTTPS API is a non-goal.
 
-Additional and modified API elements:
+Additional and modified API elements
+------------------------------------
 
 - **Class: http2.Server**
    - **Event: 'connection' (socket, [endpoint])**: there's a second argument if the negotiation of
@@ -68,7 +69,8 @@ Additional and modified API elements:
    - **promise.setPriority(priority)**: assign a priority to this push stream. `priority` is a
      number between 0 (highest priority) and 2^31-1 (lowest priority). Default value is 2^30.
 
-API elements not yet implemented:
+API elements not yet implemented
+--------------------------------
 
 - **Class: http2.Server**
    - **Event: 'checkContinue'**
@@ -84,9 +86,11 @@ API elements not yet implemented:
 - **Class: http2.IncomingMessage**
    - **message.trailers**
 
-API elements that are not applicable to HTTP/2 (deprecated functionality, or for other reason).
-These will not be present when a request is done with HTTP/2, but will function normally when
-falling back to using HTTP/1.1
+API elements that are not applicable to HTTP/2
+----------------------------------------------
+
+The reason may be deprecation of certain HTTP/1.1 features, or that some API elements simply don't make sense when using HTTP/2. These will not be present when a request is done with HTTP/2, but will function normally when
+falling back to using HTTP/1.1.
 
 - **Class: http2.Server**
    - **Event: 'upgrade'**: upgrade is deprecated in HTTP/2
