@@ -1,4 +1,4 @@
-Version: **0.3.1**
+Version: **0.4.0**
 
 The main governing power behind the http2 API design is that it should look very similar to the
 existing node.js [HTTPS API][1] (which is, in turn, almost identical to the [HTTP API][2]). The
@@ -73,36 +73,28 @@ API elements not yet implemented
 --------------------------------
 
 - **Class: http2.Server**
-   - **Event: 'checkContinue'**
    - **server.maxHeadersCount**
-
-- **Class: http2.ServerResponse**
-   - **response.writeContinue()**
-   - **response.addTrailers(headers)**
-
-- **Class: http2.ClientRequest**
-   - **Event: 'continue'**
-
-- **Class: http2.IncomingMessage**
-   - **message.trailers**
 
 API elements that are not applicable to HTTP/2
 ----------------------------------------------
 
-The reason may be deprecation of certain HTTP/1.1 features, or that some API elements simply don't make sense when using HTTP/2. These will not be present when a request is done with HTTP/2, but will function normally when
-falling back to using HTTP/1.1.
+The reason may be deprecation of certain HTTP/1.1 features, or that some API elements simply
+don't make sense when using HTTP/2. These will not be present when a request is done with HTTP/2,
+but will function normally when falling back to using HTTP/1.1.
 
 - **Class: http2.Server**
+   - **Event: 'checkContinue'**: not in the spec, yet (see [http-spec#18][expect-continue])
    - **Event: 'upgrade'**: upgrade is deprecated in HTTP/2
    - **Event: 'timeout'**: HTTP/2 sockets won't timeout because of application level keepalive
      (PING frames)
-   - **Event: 'connect'**: CONNECT method is not supported in current draft of HTTP/2
+   - **Event: 'connect'**: not in the spec, yet (see [http-spec#230][connect])
    - **server.setTimeout(msecs, callback)**
    - **server.timeout**
 
 - **Class: http2.ServerResponse**
    - **Event: 'close'**
    - **Event: 'timeout'**
+   - **response.writeContinue()**
    - **response.writeHead(statusCode, [reasonPhrase], [headers])**: reasonPhrase will always be
      ignored since [it's not supported in HTTP/2][3]
    - **response.setTimeout(timeout, [callback])**
@@ -114,6 +106,7 @@ falling back to using HTTP/1.1.
 - **Class: http2.ClientRequest**
    - **Event: 'upgrade'**
    - **Event: 'connect'**
+   - **Event: 'continue'**
    - **request.setTimeout(timeout, [callback])**
    - **request.setNoDelay([noDelay])**
    - **request.setSocketKeepAlive([enable], [initialDelay])**
@@ -125,3 +118,5 @@ falling back to using HTTP/1.1.
 [1]: http://nodejs.org/api/https.html
 [2]: http://nodejs.org/api/http.html
 [3]: http://tools.ietf.org/html/draft-ietf-httpbis-http2-04#section-8.1.3
+[expect-continue]: https://github.com/http2/http2-spec/issues/18
+[connect]: https://github.com/http2/http2-spec/issues/230
