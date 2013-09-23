@@ -1,4 +1,4 @@
-Version: **0.4.0**
+Version: **1.0.0**
 
 The main governing power behind the http2 API design is that it should look very similar to the
 existing node.js [HTTPS API][1] (which is, in turn, almost identical to the [HTTP API][2]). The
@@ -8,6 +8,9 @@ elements of the node.js HTTP/HTTPS API is a non-goal.
 
 Additional and modified API elements
 ------------------------------------
+
+- **Class: http2.Endpoint**: an API for using the raw HTTP/2 framing layer. For documentation
+   see the [lib/endpoint.js](http://molnarg.github.io/node-http2/doc/endpoint.html) file.
 
 - **Class: http2.Server**
    - **Event: 'connection' (socket, [endpoint])**: there's a second argument if the negotiation of
@@ -88,7 +91,7 @@ but will function normally when falling back to using HTTP/1.1.
    - **Event: 'timeout'**: HTTP/2 sockets won't timeout because of application level keepalive
      (PING frames)
    - **Event: 'connect'**: not in the spec, yet (see [http-spec#230][connect])
-   - **server.setTimeout(msecs, callback)**
+   - **server.setTimeout(msecs, [callback])**
    - **server.timeout**
 
 - **Class: http2.ServerResponse**
