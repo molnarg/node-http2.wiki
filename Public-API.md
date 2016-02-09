@@ -10,7 +10,7 @@ Additional and modified API elements
 ------------------------------------
 
 - **Class: http2.Endpoint**: an API for using the raw HTTP/2 framing layer. For documentation
-   see the [lib/endpoint.js](http://molnarg.github.io/node-http2/doc/endpoint.html) file.
+   see the [lib/protocol/endpoint.js](http://molnarg.github.io/node-http2/endpoint.html) file.
 
 - **Class: http2.Server**
    - **Event: 'connection' (socket, [endpoint])**: there's a second argument if the negotiation of
